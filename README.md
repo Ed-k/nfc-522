@@ -128,6 +128,16 @@ Requires the Espressif Rust toolchain (via [`espup`](https://github.com/esp-rs/e
 [`espflash`](https://github.com/esp-rs/espflash), and **Node.js + npm** (the build script
 generates the captive-portal CSS — see [Web assets](#web-assets--theming)).
 
+Note: These notes are for Ubuntu 26.04
+Note: If you get an error like `error: Toolchain esp in /home/user/nfc-522/rust-toolchain.toml is custom and not installed`
+when calling `cargo install espup --locked` the error is from cargo trying to use the
+esp toolchain which isn't installed yet when installing espup. Install espup from binaries
+(easy, recommended) or go outside the directory and run `cargo install espup --locked` there
+to use the system rust toolchain to install espup.
+Note: esp-idf needs python venv and will give you a friendly but long error message telling you to do something like `sudo apt install python3.14-venv` 
+Note: Also needs `cargo install ldproxy`
+Note: The esp32 uses a virtual serial port (usually ttyACM0) which is in group `dialout` so add your user to that group `sudo usermod -a -G dialout $USER` and log off and back in
+
 ```bash
 . ~/export-esp.sh        # put the `esp` toolchain on PATH (once per shell)
 cargo build --release    # build firmware (build.rs also builds the portal assets)

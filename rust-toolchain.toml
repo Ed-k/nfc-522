@@ -1,2 +1,8 @@
 [toolchain]
 channel = "esp"
+
+# when calling cargo install espup --locked
+# If you get an error like
+# error: Toolchain esp in /home/user/nfc-522/rust-toolchain.toml is custom and not installed
+# go outside the directory and run cargo install espup there to use the system rust toolchain to install espup
+# or install the espup binary. See the readme

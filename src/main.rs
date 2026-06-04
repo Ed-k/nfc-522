@@ -99,6 +99,7 @@ fn main() -> anyhow::Result<()> {
         id,
         peripherals.spi2,
         nfc_pins,
+        pins.gpio8.into(),
     ));
 
     if let Err(e) = result {
